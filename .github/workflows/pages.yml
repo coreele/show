@@ -1,0 +1,59 @@
+name: Deploy gallery
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pg/titles.json"
+      - "pg/generate.py"
+      - "pg/covers/**"
+      - "index.html"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate gallery
+        run: python pg/generate.py
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site/pg
+          cp index.html .nojekyll _site/
+          cp pg/gallery.html pg/index.md pg/titles.json pg/season_cover.jpg _site/pg/
+          cp -r pg/covers _site/pg/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
