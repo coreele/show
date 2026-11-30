@@ -12,21 +12,32 @@ TITLES = ROOT / "titles.json"
 GALLERY = ROOT / "gallery.html"
 INDEX = ROOT / "index.md"
 
-TITLE_PREFIX = re.compile(r"^PostgreSQL源码[：:｜|]\s*")
-TRAILING_GROUP = re.compile(r"｜PG学习交流群$")
-EMOJI_TREE = re.compile(r"\s*🌲")
-
-
-def short_title(title: str) -> str:
-    s = TITLE_PREFIX.sub("", title)
-    s = TRAILING_GROUP.sub("", s)
-    s = EMOJI_TREE.sub("", s)
-    return s.strip()
-
 
 def md_title_cell(text: str) -> str:
     """Map ASCII `|` → fullwidth `｜` so MD tables don't split."""
     return text.replace("|", "｜")
+
+
+def classify(title: str) -> str:
+    """Assign a module/tag following the reference gallery's classification."""
+    if re.search(r"TOOL|page-viewer|pageviewer", title):
+        return "其他"
+    if re.search(r"语法分析|语义分析", title):
+        return "解析"
+    if re.search(r"优化器|查询规划|Optimizer", title):
+        return "优化"
+    if re.search(r"索引|Access Method|访问方法", title):
+        return "访问"
+    if re.search(
+        r"锁|Lock|MVCC|事务|Transaction|内存上下文|MemoryContext|mmgr|ResourceOwner|资源所有者|WAL|预写日志|检查点|日志|恢复|隔离级别|快照|mini transaction|原子操作",
+        title,
+    ):
+        return "控制"
+    if re.search(r"执行器|Executor|执行流程|执行阶段|查询执行", title):
+        return "执行"
+    if re.search(r"存储引擎|堆表|Heap|Buffer|缓冲区|VACUUM|Vacuum|Page|页面", title):
+        return "存储"
+    return "其他"
 
 
 def load_data() -> dict:
@@ -35,11 +46,12 @@ def load_data() -> dict:
     if not videos:
         raise SystemExit("titles.json: videos is empty")
     for v in videos:
-        for key in ("index", "title", "bvid", "module"):
+        for key in ("index", "title", "bvid"):
             if key not in v:
                 raise SystemExit(f"titles.json: video missing '{key}': {v!r}")
         cover = v.get("cover_file") or f"covers/{int(v['index']):03d}.jpg"
         v["cover_file"] = cover.replace("\\", "/")
+        v["module"] = classify(v["title"])
         path = ROOT / cover
         if not path.is_file():
             print(f"warn: missing cover {cover}")
@@ -52,11 +64,13 @@ def gallery_payload(videos: list[dict]) -> list[dict]:
         out.append(
             {
                 "i": int(v["index"]),
-                "m": v["module"],
+                "module": v["module"],
                 "t": v["title"],
-                "s": short_title(v["title"]),
                 "b": v["bvid"],
                 "c": v["cover_file"],
+                "d": v.get("duration"),
+                "p": v.get("pubdate"),
+                "pic": v.get("pic") or "",
             }
         )
     return out
@@ -64,243 +78,200 @@ def gallery_payload(videos: list[dict]) -> list[dict]:
 
 CSS = r"""
   :root {
-    color-scheme: light dark;
-    --bg: #eef2f4;
-    --ink: #152028;
-    --muted: #5a6a75;
-    --line: rgba(21, 32, 40, 0.09);
-    --card: #ffffff;
-    --accent: #1f6f8b;
-    --glow-a: rgba(31, 111, 139, 0.10);
-    --glow-b: rgba(70, 90, 110, 0.06);
-    --thumb: #d9e2e8;
-    --hover-line: rgba(31, 111, 139, 0.35);
-    --shadow: rgba(21, 32, 40, 0.10);
-    --shadow-soft: rgba(21, 32, 40, 0.03);
-    --gap: 14px;
+    --bg: #0f1115;
+    --card: #1a1d24;
+    --card-border: #262a33;
+    --text: #e6e8ec;
+    --muted: #9aa3b2;
+    --accent: #3b82f6;
   }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #12171c;
-      --ink: #e8eef2;
-      --muted: #93a1ab;
-      --line: rgba(232, 238, 242, 0.10);
-      --card: #1a2229;
-      --accent: #5eb3d1;
-      --glow-a: rgba(94, 179, 209, 0.10);
-      --glow-b: rgba(90, 120, 150, 0.06);
-      --thumb: #253039;
-      --hover-line: rgba(94, 179, 209, 0.45);
-      --shadow: rgba(0, 0, 0, 0.35);
-      --shadow-soft: rgba(0, 0, 0, 0.18);
-    }
-  }
-
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    color: var(--ink);
-    background:
-      radial-gradient(1200px 600px at 10% -10%, var(--glow-a), transparent 55%),
-      radial-gradient(900px 500px at 100% 0%, var(--glow-b), transparent 50%),
-      var(--bg);
-    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-    line-height: 1.45;
-    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
   }
+  a { color: inherit; text-decoration: none; }
 
-  .wrap {
-    width: min(1480px, calc(100% - 32px));
+  .header {
+    max-width: 1440px;
     margin: 0 auto;
-    padding: 40px 0 72px;
+    padding: 40px 24px 20px;
   }
-
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: 16px 24px;
-    margin-bottom: 28px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .brand { display: grid; gap: 6px; }
-
-  .eyebrow {
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+  .header .kicker {
+    font-size: 13px;
+    letter-spacing: .08em;
     color: var(--accent);
-    font-weight: 500;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
   }
-
-  h1 {
-    margin: 0;
-    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  .header h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
     font-weight: 700;
-    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    line-height: 1.3;
   }
-
-  .meta {
-    color: var(--muted);
-    font-size: 0.95rem;
-    text-align: right;
-  }
-
-  .meta strong {
-    color: var(--ink);
-    font-weight: 700;
-  }
-
-  .filters {
+  .header .stats {
+    margin-top: 14px;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 10px;
-    width: 100%;
-    margin: -8px 0 28px;
+    gap: 10px;
+    align-items: center;
   }
-
-  .filter {
+  .header .stats .count {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .header .stats .count b { color: var(--text); font-weight: 700; }
+  .header .stats a.space {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .header .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
     appearance: none;
-    border: 1px solid var(--line);
+    border: 1px solid var(--card-border);
     background: var(--card);
     color: var(--muted);
     font: inherit;
     font-size: 13px;
-    padding: 6px 12px;
-    border-radius: 6px;
+    border-radius: 999px;
+    padding: 6px 14px;
     cursor: pointer;
-    transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+    user-select: none;
+    white-space: nowrap;
+    transition: all .15s;
   }
-
-  .filter:hover {
-    color: var(--ink);
-    border-color: var(--hover-line);
-  }
-
-  .filter[aria-pressed="true"] {
-    color: var(--accent);
-    border-color: var(--hover-line);
-    background: color-mix(in srgb, var(--accent) 10%, var(--card));
-  }
-
-  .filter:focus-visible {
+  .tag:hover { color: var(--text); border-color: #3a4150; }
+  .tag.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tag .n { opacity: .6; margin-left: 4px; font-size: 12px; }
+  .tag:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
-  .card[hidden] { display: none !important; }
-
-  .wall {
+  .masonry {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--gap);
+    gap: 16px;
   }
-
-  @media (max-width: 1200px) { .wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  @media (max-width: 900px)  { .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 640px)  { .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); --gap: 10px; } }
+  @media (max-width: 1200px) { .masonry { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 900px)  { .masonry { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 700px)  { .masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px)  { .masonry { grid-template-columns: repeat(1, minmax(0, 1fr)); } }
 
   .card {
+    background: var(--card);
     display: flex;
     flex-direction: column;
-    min-width: 0;
-    background: var(--card);
-    border: 1px solid var(--line);
+    border: 1px solid var(--card-border);
     border-radius: 14px;
     overflow: hidden;
+    cursor: pointer;
     text-decoration: none;
     color: inherit;
-    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
-    box-shadow: 0 1px 0 var(--shadow-soft);
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
   }
-
+  .card[hidden] { display: none !important; }
   .card:hover {
-    transform: translateY(-3px);
-    border-color: var(--hover-line);
-    box-shadow: 0 12px 28px var(--shadow);
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 34px rgba(0,0,0,.45);
   }
-
   .card:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
-
-  .thumb {
-    display: block;
+  .cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #22262e;
+  }
+  .cover img {
     width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
+    height: 100%;
     object-fit: cover;
-    background: var(--thumb);
-    vertical-align: middle;
+    display: block;
   }
-
-  .body {
-    padding: 12px 12px 14px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .meta-line {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 4px;
-  }
-
-  .idx {
-    color: var(--accent);
-    font-size: 11px;
+  .index-badge {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    background: rgba(12,14,18,.82);
+    border: 1px solid rgba(255,255,255,.14);
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    color: #fff;
+  }
+  .duration {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background: rgba(0,0,0,.78);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #fff;
     font-variant-numeric: tabular-nums;
   }
-
-  .mod {
-    color: var(--muted);
-    font-size: 11px;
-    white-space: nowrap;
+  .card-body {
+    padding: 12px 14px 13px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
   }
-
   .title {
-    margin: 0;
-    font-size: 13.5px;
+    font-size: 14px;
+    line-height: 1.55;
     font-weight: 500;
-    color: var(--ink);
+    margin: 0 0 9px;
+    color: var(--text);
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    min-height: 2.9em;
   }
-
-  footer {
-    margin-top: 36px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
+  .meta {
+    font-size: 12px;
     color: var(--muted);
-    font-size: 13px;
     display: flex;
     justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+    margin-top: auto;
   }
+  .meta .bvid { color: var(--accent); font-weight: 600; }
 
-  footer a {
-    color: var(--accent);
-    text-decoration: none;
+  .footer {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+    text-align: center;
+    color: #565d68;
+    font-size: 12px;
   }
-
-  footer a:hover { text-decoration: underline; }
+  .footer a { color: var(--accent); }
+  .footer a:hover { text-decoration: underline; }
 """.strip()
 
 
@@ -325,55 +296,73 @@ def render_gallery(data: dict, payload: list[dict]) -> str:
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{series_title} · {total}期封面墙</title>
+<title>{series_title} · 视频合集</title>
 <!-- Generated by generate.py from titles.json. Do not edit by hand. -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
 {CSS}
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <div class="eyebrow">Bilibili Season · 大象db</div>
-        <h1>PostgreSQL 源码学习</h1>
-      </div>
-      <div class="meta">共 <strong id="count">{total}</strong> 期</div>
-      <nav class="filters" id="filters" aria-label="按模块筛选"></nav>
-    </header>
-    <main class="wall" id="wall" aria-label="视频封面墙"></main>
-    <footer>
-      <span>本地封面墙 · 由 titles.json 生成</span>
-      <a href="{season_url}" target="_blank" rel="noopener">打开合集</a>
-    </footer>
-  </div>
+  <header class="header">
+    <div class="kicker">Bilibili · 视频合集</div>
+    <h1>{series_title}</h1>
+    <div class="stats">
+      <span class="count">共 <b id="count">{total}</b> 期</span>
+      <a class="space" href="{season_url}" target="_blank" rel="noopener">在 B 站查看合集 ↗</a>
+      <div class="tags" id="filters" aria-label="按模块筛选"></div>
+    </div>
+  </header>
+
+  <main class="masonry" id="wall" aria-label="视频封面墙"></main>
+
+  <footer class="footer">本地封面墙 · 由 titles.json 生成</footer>
+
   <script>
     const VIDEOS = {videos_json};
     const MODULES = {modules_json};
     const wall = document.getElementById('wall');
     const filters = document.getElementById('filters');
-    const countEl = document.getElementById('count');
     let active = '全部';
 
+    function fmtDuration(s) {{
+      if (s == null) return '';
+      s = Math.round(s);
+      const m = Math.floor(s / 60);
+      const sec = s % 60;
+      return m + ':' + String(sec).padStart(2, '0');
+    }}
+
+    function fmtDate(ts) {{
+      if (!ts) return '';
+      const d = new Date(ts * 1000);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }}
+
     function renderFilters() {{
+      const counts = {{}};
+      for (const v of VIDEOS) counts[v.module] = (counts[v.module] || 0) + 1;
+      const names = ['全部', ...MODULES];
       const frag = document.createDocumentFragment();
-      for (const name of ['全部', ...MODULES]) {{
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'filter';
-        btn.textContent = name;
-        btn.setAttribute('aria-pressed', name === active ? 'true' : 'false');
-        btn.addEventListener('click', () => {{
+      for (const name of names) {{
+        const tag = document.createElement('button');
+        tag.type = 'button';
+        tag.className = 'tag' + (name === active ? ' active' : '');
+        tag.setAttribute('aria-pressed', name === active ? 'true' : 'false');
+
+        const label = document.createElement('span');
+        label.textContent = name;
+
+        const n = document.createElement('span');
+        n.className = 'n';
+        n.textContent = name === '全部' ? VIDEOS.length : (counts[name] || 0);
+
+        tag.append(label, n);
+        tag.addEventListener('click', () => {{
           active = name;
-          for (const b of filters.querySelectorAll('.filter')) {{
-            b.setAttribute('aria-pressed', b.textContent === active ? 'true' : 'false');
-          }}
+          renderFilters();
           applyFilter();
         }});
-        frag.appendChild(btn);
+        frag.appendChild(tag);
       }}
       filters.replaceChildren(frag);
     }}
@@ -387,37 +376,52 @@ def render_gallery(data: dict, payload: list[dict]) -> str:
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         a.title = v.t;
-        a.dataset.module = v.m || '';
+        a.dataset.module = v.module || '';
+
+        const cover = document.createElement('div');
+        cover.className = 'cover';
 
         const img = document.createElement('img');
-        img.className = 'thumb';
         img.src = v.c;
         img.alt = v.t;
         img.loading = 'lazy';
         img.decoding = 'async';
+        if (v.pic) {{
+          img.onerror = function() {{
+            if (!this.dataset.fb) {{ this.dataset.fb = 1; this.src = v.pic; }}
+          }};
+        }}
+
+        const badge = document.createElement('span');
+        badge.className = 'index-badge';
+        badge.textContent = '#' + v.i;
+
+        const dur = document.createElement('span');
+        dur.className = 'duration';
+        dur.textContent = fmtDuration(v.d);
+
+        cover.append(img, badge, dur);
 
         const body = document.createElement('div');
-        body.className = 'body';
+        body.className = 'card-body';
+
+        const title = document.createElement('h3');
+        title.className = 'title';
+        title.textContent = v.t;
 
         const meta = document.createElement('div');
-        meta.className = 'meta-line';
+        meta.className = 'meta';
 
-        const idx = document.createElement('span');
-        idx.className = 'idx';
-        idx.textContent = String(v.i).padStart(2, '0');
+        const date = document.createElement('span');
+        date.textContent = fmtDate(v.p);
 
-        const mod = document.createElement('span');
-        mod.className = 'mod';
-        mod.textContent = v.m || '';
+        const bvid = document.createElement('span');
+        bvid.className = 'bvid';
+        bvid.textContent = v.b;
 
-        meta.append(idx, mod);
-
-        const title = document.createElement('p');
-        title.className = 'title';
-        title.textContent = v.s;
-
-        body.append(meta, title);
-        a.append(img, body);
+        meta.append(date, bvid);
+        body.append(title, meta);
+        a.append(cover, body);
         frag.appendChild(a);
       }}
       wall.replaceChildren(frag);
@@ -425,13 +429,10 @@ def render_gallery(data: dict, payload: list[dict]) -> str:
     }}
 
     function applyFilter() {{
-      let shown = 0;
       for (const card of wall.querySelectorAll('.card')) {{
         const ok = active === '全部' || card.dataset.module === active;
         card.hidden = !ok;
-        if (ok) shown += 1;
       }}
-      countEl.textContent = String(shown);
     }}
 
     renderFilters();
