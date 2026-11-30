@@ -2,8 +2,8 @@
 
 B 站合集「PostgreSQL源码学习」本地封面墙，支持按模块筛选。
 
-- 在线预览：https://coreele.github.io/pg-gallery/
-- 仓库：https://github.com/coreele/pg-gallery
+- 在线预览：https://coreele.github.io/show/
+- 仓库：https://github.com/coreele/show
 - 合集：https://space.bilibili.com/306901642/lists/7003980?type=season
 
 ## 结构
