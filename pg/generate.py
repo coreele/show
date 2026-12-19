@@ -70,7 +70,6 @@ def gallery_payload(videos: list[dict]) -> list[dict]:
                 "c": v["cover_file"],
                 "d": v.get("duration"),
                 "p": v.get("pubdate"),
-                "pic": v.get("pic") or "",
             }
         )
     return out
@@ -386,11 +385,6 @@ def render_gallery(data: dict, payload: list[dict]) -> str:
         img.alt = v.t;
         img.loading = 'lazy';
         img.decoding = 'async';
-        if (v.pic) {{
-          img.onerror = function() {{
-            if (!this.dataset.fb) {{ this.dataset.fb = 1; this.src = v.pic; }}
-          }};
-        }}
 
         const badge = document.createElement('span');
         badge.className = 'index-badge';

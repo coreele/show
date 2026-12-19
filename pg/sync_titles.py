@@ -33,7 +33,7 @@ HEADERS = {
     "Referer": "https://space.bilibili.com/306901642/lists/7003980?type=season",
 }
 
-VIDEO_FIELDS = ("index", "module", "title", "bvid", "pic", "cover_file", "duration", "pubdate")
+VIDEO_FIELDS = ("index", "module", "title", "bvid", "cover_file", "duration", "pubdate")
 
 
 def extract_mid(url: str | None) -> int | None:
@@ -61,7 +61,6 @@ def fetch_season(mid: int, season_id: int) -> list[dict]:
                 {
                     "title": a["title"],
                     "bvid": a["bvid"],
-                    "pic": a["pic"].replace("http://", "https://"),
                     "duration": a["duration"],
                     "pubdate": a["pubdate"],
                 }
@@ -97,7 +96,6 @@ def build_entries(videos: list[dict], covers: dict[int, str], old_module: dict[i
                 "module": old_module.get(i) or classify(v["title"]),
                 "title": v["title"],
                 "bvid": v["bvid"],
-                "pic": v["pic"],
                 "cover_file": covers.get(i, f"covers/{i:03d}.jpg"),
                 "duration": v["duration"],
                 "pubdate": v["pubdate"],
