@@ -104,7 +104,7 @@
                    {
                        "index":  6,
                        "module":  "解析",
-                       "title":  "PostgreSQL源码：Select 语句的语法分析过程: 文本---\u003ebison---\u003eSelectStmt",
+                       "title":  "PostgreSQL源码：Select 语句的语法分析过程: 文本--->bison--->SelectStmt",
                        "bvid":  "BV1uqiyBYEpE",
                        "pic":  "https://i2.hdslb.com/bfs/archive/0841dfc5e4be76a317750e3da7a409fac6532b07.jpg",
                        "cover_file":  "covers/006.jpg",
@@ -114,7 +114,7 @@
                    {
                        "index":  7,
                        "module":  "解析",
-                       "title":  "PostgreSQL源码：Select 语句的语义分析过程Overview: SelectStmt---\u003eAnalyze---\u003eQuery",
+                       "title":  "PostgreSQL源码：Select 语句的语义分析过程Overview: SelectStmt--->Analyze--->Query",
                        "bvid":  "BV1xzrTBNEm6",
                        "pic":  "https://i0.hdslb.com/bfs/archive/ad36aa0bb900c32620a59bedc57014ad4b666bd3.jpg",
                        "cover_file":  "covers/007.jpg",
@@ -344,7 +344,7 @@
                    {
                        "index":  30,
                        "module":  "控制",
-                       "title":  "PostgreSQL源码：Transaction｜事务的隔离级别简介 \u0026 什么是丢失更新？",
+                       "title":  "PostgreSQL源码：Transaction｜事务的隔离级别简介 & 什么是丢失更新？",
                        "bvid":  "BV1CCfDBwER8",
                        "pic":  "https://i2.hdslb.com/bfs/archive/0dd2acbd8dece90a03d27d62b7678e76ee35c581.jpg",
                        "cover_file":  "covers/030.jpg",
@@ -814,7 +814,7 @@
                    {
                        "index":  77,
                        "module":  "访问",
-                       "title":  "PostgreSQL源码｜堆表｜VACUUM｜VM｜总结\u0026可见性",
+                       "title":  "PostgreSQL源码｜堆表｜VACUUM｜VM｜总结&可见性",
                        "bvid":  "BV1MKa66VEab",
                        "pic":  "https://i0.hdslb.com/bfs/archive/635e66dc5457ab780fb61c704d497db22af0dece.jpg",
                        "cover_file":  "covers/077.jpg",
@@ -1046,10 +1046,10 @@
                        "module":  "其他",
                        "title":  "PostgreSQL源码｜里程碑｜100期｜总结｜规划+收获+规划",
                        "bvid":  "BV1LS12zsEFi",
-                       "pic":  "https://archive.biliimg.com/bfs/archive/2c1f8497d052d105120cd91fd39cfcc3c974ed9d.jpg",
+                       "pic":  "https://i0.hdslb.com/bfs/archive/bb6714273e1fd036aa96cd995807a8e0f283f18e.jpg",
                        "cover_file":  "covers/100.jpg",
-                       "duration":  null,
-                       "pubdate":  null
+                       "duration":  730,
+                       "pubdate":  1795965450
                    },
                    {
                        "index":  101,
