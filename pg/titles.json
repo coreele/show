@@ -3,7 +3,7 @@
     "title":  "PostgreSQL源码学习",
     "name":  "合集·PostgreSQL源码学习",
     "description":  "详细记录 PG 源码学习历程\nPostgreSQL是世界上最好的数据库",
-    "total":  100,
+    "total":  105,
     "cover":  "https://archive.biliimg.com/bfs/archive/2c1f8497d052d105120cd91fd39cfcc3c974ed9d.jpg",
     "url":  "https://space.bilibili.com/306901642/lists/7003980?type=season",
     "modules":  [
@@ -1048,6 +1048,56 @@
                        "bvid":  "BV1LS12zsEFi",
                        "pic":  "https://archive.biliimg.com/bfs/archive/2c1f8497d052d105120cd91fd39cfcc3c974ed9d.jpg",
                        "cover_file":  "covers/100.jpg",
+                       "duration":  null,
+                       "pubdate":  null
+                   },
+                   {
+                       "index":  101,
+                       "module":  "其他",
+                       "title":  "PostgreSQL源码｜学习笔记（开源）",
+                       "bvid":  "",
+                       "pic":  "",
+                       "cover_file":  "covers/101.jpg",
+                       "duration":  null,
+                       "pubdate":  null
+                   },
+                   {
+                       "index":  102,
+                       "module":  "其他",
+                       "title":  "PostgreSQL源码｜多进程架构",
+                       "bvid":  "",
+                       "pic":  "",
+                       "cover_file":  "covers/102.jpg",
+                       "duration":  null,
+                       "pubdate":  null
+                   },
+                   {
+                       "index":  103,
+                       "module":  "其他",
+                       "title":  "PostgreSQL源码｜源码目录概览",
+                       "bvid":  "",
+                       "pic":  "",
+                       "cover_file":  "covers/103.jpg",
+                       "duration":  null,
+                       "pubdate":  null
+                   },
+                   {
+                       "index":  104,
+                       "module":  "其他",
+                       "title":  "PostgreSQL源码｜Select 语句如何执行",
+                       "bvid":  "",
+                       "pic":  "",
+                       "cover_file":  "covers/104.jpg",
+                       "duration":  null,
+                       "pubdate":  null
+                   },
+                   {
+                       "index":  105,
+                       "module":  "其他",
+                       "title":  "PostgreSQL源码｜tcop 协议调度层",
+                       "bvid":  "",
+                       "pic":  "",
+                       "cover_file":  "covers/105.jpg",
                        "duration":  null,
                        "pubdate":  null
                    }
