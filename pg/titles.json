@@ -1054,52 +1054,52 @@
                    {
                        "index":  101,
                        "module":  "其他",
-                       "title":  "PostgreSQL源码｜学习笔记（开源）",
-                       "bvid":  "",
-                       "pic":  "",
+                       "title":  "PostgreSQL源码｜笔记｜开源+文档｜欢迎 star",
+                       "bvid":  "BV1vcC8zKEuR",
+                       "pic":  "https://i2.hdslb.com/bfs/archive/d0f48ea79b034324c8b700345259c21dcad7380b.jpg",
                        "cover_file":  "covers/101.jpg",
-                       "duration":  null,
-                       "pubdate":  null
+                       "duration":  199,
+                       "pubdate":  1796742296
                    },
                    {
                        "index":  102,
                        "module":  "其他",
-                       "title":  "PostgreSQL源码｜多进程架构",
-                       "bvid":  "",
-                       "pic":  "",
+                       "title":  "PostgreSQL源码｜架构｜多进程｜schema",
+                       "bvid":  "BV1RcC8zKEm9",
+                       "pic":  "https://i1.hdslb.com/bfs/archive/f3ee797f5cbb1650daa083a257d5b52fa69a71f2.jpg",
                        "cover_file":  "covers/102.jpg",
-                       "duration":  null,
-                       "pubdate":  null
+                       "duration":  419,
+                       "pubdate":  1796742291
                    },
                    {
                        "index":  103,
                        "module":  "其他",
-                       "title":  "PostgreSQL源码｜源码目录概览",
-                       "bvid":  "",
-                       "pic":  "",
+                       "title":  "PostgreSQL源码｜源码目录概览｜编译、安装、启动、调试",
+                       "bvid":  "BV1UuULzwEoA",
+                       "pic":  "https://i0.hdslb.com/bfs/archive/c6762c7c97eae86d851bab55a82170501a74cf3e.jpg",
                        "cover_file":  "covers/103.jpg",
-                       "duration":  null,
-                       "pubdate":  null
+                       "duration":  424,
+                       "pubdate":  1797679587
                    },
                    {
                        "index":  104,
                        "module":  "其他",
-                       "title":  "PostgreSQL源码｜Select 语句如何执行",
-                       "bvid":  "",
-                       "pic":  "",
+                       "title":  "PostgreSQL源码｜Query｜Select｜一条 Select 语句的执行过程",
+                       "bvid":  "BV1SuULzwEKE",
+                       "pic":  "https://i2.hdslb.com/bfs/archive/183f39e55533867cc0db202730a420bbfd611ecc.jpg",
                        "cover_file":  "covers/104.jpg",
-                       "duration":  null,
-                       "pubdate":  null
+                       "duration":  513,
+                       "pubdate":  1797679708
                    },
                    {
                        "index":  105,
                        "module":  "其他",
-                       "title":  "PostgreSQL源码｜tcop 协议调度层",
-                       "bvid":  "",
-                       "pic":  "",
+                       "title":  "PostgreSQL源码｜Tcop｜协议调度｜简单查询协议和扩展协议",
+                       "bvid":  "BV12VULzbEkg",
+                       "pic":  "https://i0.hdslb.com/bfs/archive/7aaac3656572e49b1d1bd57ce623585d309784f0.jpg",
                        "cover_file":  "covers/105.jpg",
-                       "duration":  null,
-                       "pubdate":  null
+                       "duration":  316,
+                       "pubdate":  1797679669
                    }
                ]
 }
