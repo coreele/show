@@ -786,6 +786,40 @@ typedef void (*post_parse_analyze_hook_type) (ParseState *pstate,
 extern PGDLLIMPORT post_parse_analyze_hook_type post_parse_analyze_hook;
 ```
 
+<br>
+
+<br><br><br>
+
+---
+layout: cover
+class: text-left flex
+---
+
+<div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
+
+<hr><br>
+
+# Optimizer 优化器概览
+
+```c
+SQL ---- Query  ---- Path(s)  ---- Plan
+```
+
+```c
+PlannedStmt *
+planner(Query *parse, const char *query_string, int cursorOptions,
+		ParamListInfo boundParams)
+{
+	PlannedStmt *result;
+
+	if (planner_hook)
+		result = (*planner_hook) (parse, query_string, cursorOptions, boundParams);
+	else
+		result = standard_planner(parse, query_string, cursorOptions, boundParams);
+	return result;
+}
+```
+
 ## 
 
 <br>
