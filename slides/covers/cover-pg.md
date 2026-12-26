@@ -454,9 +454,7 @@ class: text-left flex
 ## `selectivity`, `correlation`, `Cardinality`
 ## MCV, 直方图
 
-<br>
-
-<br><br><br>
+<br><br><br><br>
 
 ---
 layout: cover
@@ -501,9 +499,7 @@ class: text-left flex
 ## `add_path_precheck`
 ## `final_cost_nestloop`
 
-<br>
-
-<br><br><br>
+<br><br><br><br>
 
 ---
 layout: cover
@@ -547,9 +543,7 @@ class: text-left flex
 ## `try_mergejoin_path`
 ## `try_hashjoin_path`
 
-<br>
-
-<br><br><br>
+<br><br><br><br>
 
 
 ---
@@ -570,9 +564,7 @@ class: text-left flex
 ## Path: `typedef struct JoinPath`
 ## Plan: `typedef struct Join`
 
-<br>
-
-<br><br><br>
+<br><br><br><br>
 
 ---
 layout: cover
@@ -597,9 +589,7 @@ EXPLAIN SELECT * FROM d WHERE id BETWEEN 1 AND 100;
          Filter: ((id >= '1'::double precision) AND (id <= '100'::double precision))
 ```
 
-<br>
-
-<br><br><br>
+<br><br><br><br>
 
 ---
 layout: cover
@@ -627,9 +617,7 @@ EXPLAIN SELECT * FROM d WHERE id BETWEEN 1 AND 100;
          Filter: ((id >= '1'::double precision) AND (id <= '100'::double precision))
 ```
 
-<br>
-
-<br><br><br>
+<br><br><br><br>
 
 ---
 layout: cover
@@ -646,9 +634,7 @@ class: text-left flex
 
 <br>
 
-<br>
-
-<br><br><br>
+<br><br><br><br>
 
 
 ---
@@ -672,9 +658,7 @@ class: text-left flex
 ## 参考: https://www.interdb.jp/pg/index.html
 
 
-<br>
-
-<br><br><br>
+<br><br><br><br>
 
 
 ---
@@ -705,9 +689,7 @@ $ pstree -p 6541
    \--= 08482 postgres postgres: postgres testdb [local] idle in transaction
 ```
 
-<br>
-
-<br><br><br>
+<br><br><br><br>
 
 
 ---
@@ -724,9 +706,7 @@ class: text-left flex
 ## 编译、安装、启动、调试
 
 
-<br>
-
-<br><br><br>
+<br><br><br><br>
 
 ---
 layout: cover
@@ -741,9 +721,7 @@ class: text-left flex
 
 ## fork, 解析，优化，执行，访问，存储
 
-<br>
-
-<br><br><br>
+<br><br><br><br>
 
 ---
 layout: cover
@@ -758,9 +736,7 @@ class: text-left flex
 
 ## Simple Query, Parse, Bind, Execute
 
-<br>
-
-<br><br><br>
+<br><br><br><br>
 
 ---
 layout: cover
@@ -786,9 +762,7 @@ typedef void (*post_parse_analyze_hook_type) (ParseState *pstate,
 extern PGDLLIMPORT post_parse_analyze_hook_type post_parse_analyze_hook;
 ```
 
-<br>
-
-<br><br><br>
+<br><br><br><br>
 
 ---
 layout: cover
@@ -820,8 +794,36 @@ planner(Query *parse, const char *query_string, int cursorOptions,
 }
 ```
 
-## 
+<br><br><br><br>
 
-<br>
+---
+layout: cover
+class: text-left flex
+---
+
+<div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
+
+<hr>
+
+# Executor 执行器概览
+
+```c
+/* Loop until we've processed the proper number of tuples from the plan. */
+for (;;)
+{
+    /* Reset the per-output-tuple exprcontext */
+    ResetPerTupleExprContext(estate);
+
+    /* Execute the plan and obtain a tuple */
+    slot = ExecProcNode(planstate);
+
+    /* send the tuple somewhere */
+    dest->receiveSlot(slot, dest)
+
+    current_tuple_count++;
+    if (numberTuples && numberTuples == current_tuple_count)
+        break;
+}
+```
 
 <br><br><br>
