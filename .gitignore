@@ -8,3 +8,6 @@ __pycache__/
 pg/gallery.html
 pg/index.md
 _site/
+
+slides/slidev
+slides/covers/node_modules
