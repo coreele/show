@@ -1,93 +1,135 @@
 ---
 theme: seriph
 layout: cover
+# aspectRatio: 4/3
 ---
 
-# PG COVERS
+# PG NOTE
 
 ---
 layout: cover
 class: text-left flex
 ---
 
+<div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
+
+<hr><br>
 
 # PG 开源工具：物理页面可视化
 
 ## GitHub 开源工具 · pageview · 支持 page/wal
 
+<br><br><br>
+
 ---
 layout: cover
 class: text-left flex
 ---
+
+<div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
+
+<hr><br>
 
 # PG 原子操作 · Atomic Action
 
 ## 原子操作和 WAL 日志的关系
 
+<br><br><br>
+
 ---
 layout: cover
 class: text-left flex
 ---
+
+<div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
+
+<hr><br>
 
 # PG 存储引擎 · HOT update
 
 ## WHAT + WHY + HOW
 
+<br><br><br>
+
 ---
 layout: cover
 class: text-left flex
 ---
 
+<div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
+
+<hr><br>
 
 # PG 存储引擎 · 页面修剪机制
 
 ## `heap_page_prune`
 
+<br><br><br>
+
 ---
 layout: cover
 class: text-left flex
 ---
+
+<div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
+
+<hr><br>
 
 # PG 空闲空间索引机制 · FSM
 
 ## Free Space Map 工作原理
 
+<br><br><br>
+
 ---
 layout: cover
 class: text-left flex
 ---
-
 
 # PG 底层数据结构 · List
 
 ## 链表？NO！数组！
 
----
-layout: cover
----
-
-# PG 底层数据结构 · List
-
-## 核心函数解析
-
----
-layout: cover
----
-
-# PG 堆表可视化工具 · PageView
-
-## Vibe Coding 项目 · AI 工程
+<br><br><br>
 
 ---
 layout: cover
 class: text-left flex
 ---
 
-<div class="text-5xl my-6">
-PostgreSQL 源码学习
-</div>
+<div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
 
-<hr><br><br>
+<hr><br>
+
+# PG 底层数据结构 · List
+
+## 核心函数解析
+
+<br><br><br>
+
+---
+layout: cover
+class: text-left flex
+---
+
+<div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
+
+<hr><br>
+
+# PG 堆表可视化工具 · PageView
+
+## Vibe Coding 项目 · AI 工程
+
+<br><br><br>
+
+---
+layout: cover
+class: text-left flex
+---
+
+<div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
+
+<hr><br>
 
 # VACUUM 机制简介
 
@@ -98,14 +140,11 @@ PostgreSQL 源码学习
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
-<div class="text-5xl my-6">
-PostgreSQL 源码学习
-</div>
+<div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
 
-<hr><br><br>
+<hr><br>
 
 # VACUUM 页面剪枝
 
@@ -113,11 +152,9 @@ PostgreSQL 源码学习
 
 <br><br><br>
 
-
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -133,7 +170,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -149,7 +185,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -166,7 +201,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -182,7 +216,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -199,7 +232,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -216,7 +248,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -233,7 +264,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -251,7 +281,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -269,7 +298,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -287,7 +315,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -304,7 +331,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -322,7 +348,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -340,7 +365,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -366,7 +390,6 @@ postgres=# EXPLAIN SELECT id, data FROM tbl WHERE data <= 240;
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -393,7 +416,6 @@ postgres=# EXPLAIN SELECT id, data FROM tbl WHERE data <= 240;
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -421,7 +443,6 @@ postgres=# EXPLAIN SELECT id, data FROM tbl WHERE data <= 240 ORDER BY id;
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -440,7 +461,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -469,7 +489,6 @@ EXPLAIN SELECT * FROM tbl_a AS a, tbl_b AS b WHERE a.id = b.id;
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -489,7 +508,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -518,7 +536,6 @@ EXPLAIN SELECT * FROM tbl_c AS c, tbl_b AS b WHERE c.id = b.id;
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -538,7 +555,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -561,7 +577,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -589,7 +604,6 @@ EXPLAIN SELECT * FROM d WHERE id BETWEEN 1 AND 100;
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -620,7 +634,6 @@ EXPLAIN SELECT * FROM d WHERE id BETWEEN 1 AND 100;
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -641,7 +654,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -668,7 +680,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -702,7 +713,6 @@ $ pstree -p 6541
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -721,7 +731,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -739,7 +748,6 @@ background: '#000'
 ---
 layout: cover
 class: text-left flex
-background: '#000'
 ---
 
 <div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
@@ -749,6 +757,36 @@ background: '#000'
 # tcop 协议调度层
 
 ## Simple Query, Parse, Bind, Execute
+
+<br>
+
+<br><br><br>
+
+---
+layout: cover
+class: text-left flex
+---
+
+<div class="text-5xl my-6"> PostgreSQL 源码学习 </div>
+
+<hr><br>
+
+# Parser 语法解析
+
+```c
+extern List *raw_parser(const char *str, RawParseMode mode);
+
+extern Query *parse_analyze_fixedparams(RawStmt *parseTree, const char *sourceText,
+										const Oid *paramTypes, int numParams, QueryEnvironment *queryEnv);
+                    
+/* Hook for plugins to get control at end of parse analysis */
+typedef void (*post_parse_analyze_hook_type) (ParseState *pstate,
+											  Query *query,
+											  JumbleState *jstate);
+extern PGDLLIMPORT post_parse_analyze_hook_type post_parse_analyze_hook;
+```
+
+## 
 
 <br>
 

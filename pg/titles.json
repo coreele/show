@@ -3,7 +3,7 @@
     "title":  "PostgreSQL源码学习",
     "name":  "合集·PostgreSQL源码学习",
     "description":  "详细记录 PG 源码学习历程\nPostgreSQL是世界上最好的数据库",
-    "total":  105,
+    "total":  106,
     "cover":  "https://archive.biliimg.com/bfs/archive/2c1f8497d052d105120cd91fd39cfcc3c974ed9d.jpg",
     "url":  "https://space.bilibili.com/306901642/lists/7003980?type=season",
     "modules":  [
@@ -995,6 +995,15 @@
                        "cover_file":  "covers/105.jpg",
                        "duration":  316,
                        "pubdate":  1797679669
+                   },
+                   {
+                       "index":  106,
+                       "module":  "解析",
+                       "title":  "PostgreSQL源码｜Parser｜Analyzer｜执行的起点｜语法+语义分析",
+                       "bvid":  "BV1LWSLzyEjY",
+                       "cover_file":  "covers/106.png",
+                       "duration":  1185,
+                       "pubdate":  1798272736
                    }
                ]
 }

@@ -1,6 +1,7 @@
 ---
 theme: seriph
 layout: cover
+# aspectRatio: 4/3
 ---
 
 # RS COVERS
